@@ -91,3 +91,5 @@ npm run build
 npm run report
 ```
 
+Live site (GitHub Pages): https://cbemstar.github.io/india-nz-fta-tool/
+
