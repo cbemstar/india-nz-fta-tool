@@ -44,7 +44,7 @@ const defaultOverlay: ProductAnalysisOverlay = {
     "Electrical goods: RCM / electrical safety alignment before listing.",
   ],
   methodologyBlurb:
-    "Scores weight margin, compliance, biosecurity, sourcing, demand, and positioning. They are screening ranks, not forecasts.",
+    "Scores weight margin space, compliance and biosecurity load, sourcing realism, coarse demand proxies, and positioning clarity. Outputs are ordinal screening ranks inside this catalogue, never revenue forecasts.",
 };
 
 const byCategory: Partial<Record<ProductCandidate["category"], Partial<ProductAnalysisOverlay>>> = {

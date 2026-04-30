@@ -3,35 +3,35 @@ import type { Metadata } from "next";
 import { DocPage, InlineList, PurposeSection } from "@/components/doc-page";
 
 export const metadata: Metadata = {
-  title: "Start here — Why this workspace exists",
+  title: "Start here: India–NZ import screening workspace",
   description:
-    "Purpose of the India–NZ Import Opportunity Tool: screening, not certainty. How dashboards, guides, and sources fit together.",
+    "What this tool does: narrow India-origin SKUs for New Zealand before brokers or MOQs. How the dashboard, product pages, guides, and sources connect.",
 };
 
 export default function GuidePage() {
   return (
     <DocPage
       kicker="Start here"
-      title="What this tool is for — and how the pieces fit together"
-      description="This workspace helps you narrow India-origin products worth sampling for New Zealand, before you sink time into customs brokers or MOQs. Everything here answers one of three questions: Is the story plausible? Does the maths roughly work? Where must I prove it against official rules?"
+      title="What this tool is for, and how the pieces fit together"
+      description="Use it to shorten a list of India-sourced SKUs you might sample for New Zealand, before heavy spend on brokers, freight, or minimum orders. Everything supports three checks: Does the wedge hold? Do unit economics tolerate stress? Which official steps must you prove next?"
     >
       <PurposeSection
         id="overall-purpose"
         title="The headline purpose of the whole product"
         purpose={
           <>
-            Selling into NZ means overlapping layers: indicative duties and future FTA paths, GST and
-            landed cost, MPI and biosecurity for many natural goods, shelf competition especially
-            from low-cost majors, and your own positioning. The tool aggregates those lenses in one
-            place so you can compare SKUs consistently — not predict market share or guarantee margin.
+            Imports into NZ stack several lenses at once: tariff lines and possible future FTA rates,
+            GST and landed cost, MPI and biosecurity on many naturals and foods, supermarket-style
+            price pressure (often China-heavy channels), plus your positioning. This workspace holds
+            those lenses in parallel so SKUs compare the same way. It ranks and screens; it does not
+            forecast revenue or certify clearance.
           </>
         }
         value={
           <>
-            You move faster from &ldquo;hundreds of ideas&rdquo; to a defended shortlist, with fewer
-            blind spots when you escalate to brokers, forwarders, and MPI. You also know{" "}
-            <em>which</em>
-            paperwork or quotes to chase first per product.
+            You shrink the gap between broad ideas and a shortlist your broker and forwarder conversations
+            can respect, with fewer surprises about which SKU needs MPI work or a different HS branch
+            first.
           </>
         }
       />
@@ -41,24 +41,25 @@ export default function GuidePage() {
         title="Where each major area belongs — and why it is on screen"
         purpose={
           <>
-            The dashboard is split on purpose: product cards summarise decision intent; opening a
-            product dives into calculators, NZ compliance hints, benchmarks, competitor search, and
-            India–China framing. Reference blocks (FTA backdrop, freight, diaspora cues) anchor
-            strategy without replacing your own sourcing quotes.
+            Cards on the dashboard carry decision intent and badges at a glance. The product detail
+            route carries landed cost and margin maths, NZ compliance cues, benchmarks, competitor
+            search hooks, and India versus China framing. Sidebar-style blocks on the dashboard (FTA
+            snapshots, freight bands, diaspora sizing) orient strategy; they stay illustrative until you
+            replace them with quotes and rulings for your SKU.
           </>
         }
         value={
           <>
-            You spend time in the calculators and narrative sections that match today’s decision
-            (e.g. food → MPI-heavy), instead of rebuilding the same research tabs for every SKU.
+            You open the calculators and narratives that fit today’s SKU class (foods lean MPI-heavy),
+            rather than reinventing tabs for each idea.
           </>
         }
       >
         <InlineList
           items={[
-            "Dashboard & cards: comparative screening — scores, risks, badges, filters.",
-            "Product detail: landed cost + business maths + evidence gaps for that SKU.",
-            "Separate guide pages (this section of the site): plain-language interpretation of terminology and NZ context.",
+            "Dashboard: filters, scores, risks, badges, compare shortlist.",
+            "Product pages: landed cost, business maths, evidence gaps tied to one SKU.",
+            "Guides (this site section): terminology and NZ context in plain English.",
           ]}
         />
       </PurposeSection>
@@ -68,15 +69,15 @@ export default function GuidePage() {
         title="Recommended workflow (why this order)"
         purpose={
           <>
-            Start broad on the dashboard. Use scores and filters to cut noise. Drill into a handful
-            of finalists. Stress-test INR/NZD, freight mode, and sell price assumptions. Pull official
-            sources linked from Sources before samples or freight commits.
+            Scan the dashboard, filter to a workable set, then open finalists. Slide INR/NZD, freight
+            mode, and sell price assumptions. Circle back to Sources for official portals before samples
+            or large freight commits.
           </>
         }
         value={
           <>
-            You avoid reversing expensive steps (ordering goods before confirming HS suitability or MPI
-            path) because the sequencing mirrors how real imports fail in practice.
+            Order of work mirrors common failure modes: fewer orders placed before HS or MPI pathways
+            are credible.
           </>
         }
       >
@@ -96,8 +97,7 @@ export default function GuidePage() {
       <section className="rounded-2xl border border-forest/25 bg-forest/5 p-6 md:p-8">
         <h2 className="text-lg font-semibold text-forest md:text-xl">Next pages to read</h2>
         <p className="mt-2 text-sm leading-7 text-ink">
-          Each link opens a focused explanation of terminology or policy context referenced in the
-          product views.
+          Each link explains language or NZ policy points you keep seeing beside products and calculators.
         </p>
         <ul className="mt-6 space-y-3 text-sm font-medium">
           <li>
@@ -138,7 +138,7 @@ export default function GuidePage() {
             href="/"
             className="inline-flex rounded-full bg-forest px-5 py-2.5 text-sm font-medium text-white transition hover:bg-forest-hover"
           >
-            Back to Dashboard
+            Back to dashboard
           </Link>
         </p>
       </section>

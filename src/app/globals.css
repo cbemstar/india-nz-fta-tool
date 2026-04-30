@@ -35,6 +35,11 @@ body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 ::selection {
   background: oklch(0.42 0.09 156);
   color: oklch(0.98 0.008 82);

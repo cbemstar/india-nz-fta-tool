@@ -7,31 +7,31 @@ const guideTiles = [
     href: "/guide",
     title: "Start here",
     blurb:
-      "Why this workspace exists and how dashboards, calculators, and guides fit together.",
+      "What this site is for, and how dashboards, calculators, and guides fit together.",
   },
   {
     href: "/how-to-read-products",
     title: "Scores & calculators",
     blurb:
-      "What decisions, overall score, risk, and viability blocks mean — and what they do not promise.",
+      "How to read decisions, scores, risk, and shelf viability, and limits of the numbers.",
   },
   {
     href: "/nz-import-rules",
     title: "NZ rules & trade",
     blurb:
-      "MPI, tariffs, GST: why regulatory and duty hints sit beside every SKU before you rely on margin.",
+      "MPI, tariffs, and GST notes next to products: sanity checks before you trust margin.",
   },
   {
     href: "/india-vs-china",
     title: "India vs China",
     blurb:
-      "How to read structural pressure vs resilience badges and competitor search responsibly.",
+      "Pressure and resilience badges, plus how to run competitor searches without fooling yourself.",
   },
   {
     href: "/sources",
     title: "Sources",
     blurb:
-      "Citation discipline, modelling limits, and when to escalate to brokers and officials.",
+      "References, modelling limits, and when to involve brokers or government channels.",
   },
 ] as const;
 
@@ -40,34 +40,30 @@ export default function Home() {
   const sources = getSources();
 
   return (
-    <main className="min-h-screen bg-canvas px-4 py-8 text-ink sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <header className="mb-10 grid gap-8 rounded-[2rem] bg-parchment p-6 shadow-sm ring-1 ring-ink/5 md:grid-cols-[minmax(0,1fr)_minmax(260px,340px)] md:gap-10 md:p-10 md:pb-10">
+    <main className="min-h-screen min-w-0 bg-canvas px-4 py-8 text-ink sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl min-w-0">
+        <header className="mb-10 grid min-w-0 gap-8 rounded-[2rem] bg-parchment p-6 shadow-sm ring-1 ring-ink/5 md:p-10 xl:grid-cols-[minmax(0,1fr)_minmax(260px,340px)] xl:gap-10">
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-forest">
-              India to New Zealand
-            </p>
-            <h1 className="mt-5 max-w-[18ch] text-4xl font-semibold tracking-[-0.035em] text-ink md:text-6xl lg:text-7xl">
-              Import opportunity intelligence for low-risk, high-story niches.
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-forest">India to New Zealand</p>
+            <h1 className="mt-5 max-w-[18ch] break-words text-3xl font-semibold tracking-[-0.035em] text-ink xl:text-6xl 2xl:text-7xl">
+              Screen India-to-NZ imports: tariff, landed cost, shelf, compliance.
             </h1>
             <p className="mt-6 max-w-[65ch] text-base leading-7 text-ink-muted">
-              Compare Indian goods through NZ tariffs, future FTA assumptions, MPI and biosecurity
-              checks, landed cost, margins, China-scale competition framing, and brand fit. Built for fast
-              sampling decisions, not legal certainty.
+              Sample products, tariffs, future FTA settings, MPI and biosecurity notes, landed cost,
+              margin, Chinese competition, and fit for your brand. For quick screening, not rulings or
+              legal advice.
             </p>
           </div>
-          <div className="flex min-w-0 flex-col justify-between gap-6 border-t border-ink/10 pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
+          <div className="flex min-w-0 flex-col justify-between gap-6 border-t border-ink/10 pt-6 xl:border-t-0 xl:border-l xl:pt-0 xl:pl-8">
             <p className="text-sm leading-relaxed text-ink-muted">
-              Use this as a living workspace: shortlist products, stress-test freight and duties,
-              then refresh official sources before ordering samples or committing MOQ.
+              Shortlist here, stress-test freight and duty, then re-check official guidance before samples or
+              minimum orders.
             </p>
             <div className="space-y-2 border-t border-forest/25 pt-5">
-              <p className="text-lg font-semibold leading-snug text-forest">
-                Verify before you buy.
-              </p>
+              <p className="text-lg font-semibold leading-snug text-forest">Confirm before you buy.</p>
               <p className="text-xs leading-5 text-ink-muted">
-                Treat every tariff line and HS candidate as a hypothesis until a broker or ruling
-                matches your exact SKU.
+                Duty lines and HS codes here are guesses until Customs or your broker signs off on your exact
+                SKU.
               </p>
             </div>
           </div>
@@ -80,12 +76,11 @@ export default function Home() {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 id="guide-quick-links-heading" className="text-lg font-semibold tracking-tight text-ink">
-                Read before you optimise a SKU
+                Guides worth reading before you tune a SKU
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
-                Each guide page states its job in plain language: why that information is in the tool,
-                and what decision it helps you make. Jump in where you feel least certain — usually
-                compliance, score meaning, or China shelf realism.
+                Same five beats as serious importer homework: orientation, how to read numbers, NZ rules,
+                shelf competition versus China origin, then citations and disclaimers.
               </p>
             </div>
           </div>

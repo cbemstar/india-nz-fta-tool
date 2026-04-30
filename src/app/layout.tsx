@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "India-NZ Import Opportunity Tool",
+  title: "India–NZ import screening | tariffs, landed cost, compliance",
   description:
-    "Research-backed calculator for India to New Zealand import opportunities, landed costs, and compliance risk.",
+    "Shortlist India-sourced SKUs for New Zealand: indicative tariffs and FTA modelling, landed cost calculators, MPI and GST cues, shelf competition framing. Screening only; not customs or legal advice.",
 };
 
 export default function RootLayout({
@@ -31,6 +31,9 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <SiteChrome>{children}</SiteChrome>
+        {/* impeccable-live-start */}
+        <script src="http://localhost:8400/live.js" />
+        {/* impeccable-live-end */}
       </body>
     </html>
   );

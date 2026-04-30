@@ -26,8 +26,13 @@ export async function generateMetadata({ params }: ProductPageProps) {
   const { id } = await params;
   const product = getProduct(id);
 
+  if (!product) {
+    return { title: "Product not found" };
+  }
+
   return {
-    title: product ? `${product.name} | Import Opportunity` : "Product not found",
+    title: `${product.name} | India–NZ import screening`,
+    description: `Screening dossier for ${product.name}: indicative tariff and FTA scaffolding, landed cost models, NZ compliance cues, shelf competition badges. Screening only.`,
   };
 }
 
@@ -123,8 +128,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
   );
 
   return (
-    <main className="min-h-screen bg-canvas px-4 py-8 text-ink sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-5xl">
+    <main className="min-h-screen min-w-0 bg-canvas px-4 py-8 text-ink sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl min-w-0">
         <Link
           href="/"
           className="inline-flex rounded-full border border-ink/10 bg-surface px-4 py-2 text-sm font-medium text-forest shadow-sm transition hover:bg-parchment/60 focus:outline-none focus:ring-4 focus:ring-forest/25"
@@ -132,7 +137,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           Back to dashboard
         </Link>
 
-        <header className="mt-8 rounded-3xl bg-forest p-8 text-stone-50 shadow-lg shadow-stone-950/20">
+        <header className="mt-8 rounded-3xl bg-forest p-6 text-stone-50 shadow-lg shadow-stone-950/20 sm:p-8">
           <div className="flex flex-wrap items-center gap-3">
             <span className="rounded-full bg-stone-50/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-amber-100">
               {product.category}
@@ -144,7 +149,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               HS confidence {product.hsConfidence}/5
             </span>
           </div>
-          <h1 className="mt-5 text-4xl font-semibold tracking-[-0.04em] md:text-6xl">
+          <h1 className="mt-5 break-words text-3xl font-semibold tracking-[-0.04em] xl:text-6xl">
             {product.name}
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-7 text-stone-200">
@@ -159,7 +164,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <Metric label="Assumed sell price" value={formatCurrency(product.estimatedSellPriceNzd)} />
         </section>
 
-        <section className="mt-6 grid gap-5 lg:grid-cols-[1fr_0.8fr]">
+        <section className="mt-6 grid gap-5 xl:grid-cols-[1fr_0.8fr]">
           <div className="space-y-5">
             <Panel title="Import notes">
               <dl className="grid gap-4 sm:grid-cols-2">
@@ -179,10 +184,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
             {product.chinaPerspective ? (
               <Panel title="India versus China positioning (NZ shelves)">
                 <p className="text-sm leading-6 text-stone-600">
-                  China often wins on stamping, LED, and textiles volume under the in-force NZ–China
-                  agreement — so tariff parity alone rarely saves a SKU. Each seed row records whether
-                  the category is structurally China-heavy and whether Indian proof-of-origin content can
-                  still justify price.
+                  China origin lines often dominate cheap stamped gear, textiles, and LED trims under the
+                  in-force NZ China agreement. Matching tariff tiers alone seldom rescues interchangeability,
+                  which is why each seed row records structural pressure versus whether India-origin proof still
+                  defends shelf price here.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <span
@@ -194,7 +199,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                           : "bg-emerald-100 text-emerald-950 ring-emerald-200"
                     }`}
                   >
-                    China scale pressure · {product.chinaPerspective.chinaStructuralPressure}
+                    China shelf pressure · {product.chinaPerspective.chinaStructuralPressure}
                   </span>
                   <span
                     className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${
@@ -205,7 +210,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                           : "bg-stone-200 text-stone-900 ring-stone-300"
                     }`}
                   >
-                    India wedge · {product.chinaPerspective.resilienceVsChina}
+                    India edge · {product.chinaPerspective.resilienceVsChina}
                   </span>
                   <span
                     className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${
@@ -214,8 +219,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
                         : "bg-rose-50 text-rose-950 ring-rose-300"
                     }`}
                   >
-                    Competitive vs Shenzhen mimic tier ·{" "}
-                    {product.chinaPerspective.canWinDespiteChinaShelf ? "Likely doable" : "Needs pivot"}
+                    NZ shelf vs China alternates ·{" "}
+                    {product.chinaPerspective.canWinDespiteChinaShelf ? "Plausible" : "Needs pivot"}
                   </span>
                 </div>
                 <dl className="mt-5 grid gap-4 text-sm text-stone-700 md:grid-cols-3">
@@ -524,7 +529,7 @@ function ScenarioCard({
     <div className="rounded-[1.5rem] bg-stone-50 p-4">
       <p className="text-sm font-medium text-stone-600">{label}</p>
       <p className="mt-2 text-3xl font-semibold text-emerald-900">{formatCurrency(landedUnit)}</p>
-      <div className="mt-4 grid grid-cols-3 gap-3 text-sm">
+      <div className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
         <Detail label="Margin ex GST" value={formatPercent(margin)} />
         <Detail label="Duty" value={formatCurrency(duty)} />
         <Detail label="Import GST cash" value={formatCurrency(gst)} />

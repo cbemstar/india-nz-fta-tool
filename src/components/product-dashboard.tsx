@@ -138,15 +138,15 @@ const resilienceVsChinaTone: Record<ResilienceVsChinaStrength, string> = {
 };
 
 function chinaPressureCaption(pressure: StructuralPressureFromChina) {
-  if (pressure === "high") return "China scale pressure · high";
-  if (pressure === "medium") return "China scale pressure · medium";
-  return "China scale pressure · lower";
+  if (pressure === "high") return "China shelf pressure · high";
+  if (pressure === "medium") return "China shelf pressure · medium";
+  return "China shelf pressure · lower";
 }
 
 function resilienceCaption(r: ResilienceVsChinaStrength) {
-  if (r === "strong") return "India wedge · strong";
-  if (r === "moderate") return "India wedge · moderate";
-  return "India wedge · weak";
+  if (r === "strong") return "India edge · strong";
+  if (r === "moderate") return "India edge · moderate";
+  return "India edge · weak";
 }
 
 function unique<T>(items: T[]) {
@@ -255,7 +255,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
               twelveMonthHighInrPerNzd: fxBaseline.twelveMonthHighInrPerNzd,
               stressBandPct: fxBaseline.stressBandPct,
             },
-            message: "Live FX could not load in the browser; using verified baseline.",
+            message: "Live FX failed to load. Using saved baseline rates.",
           });
         }
       } finally {
@@ -603,7 +603,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
     } catch {
       setCompetitorResponse({
         status: "error",
-        message: "Competitor search failed in the browser. Check the dev server and API route.",
+        message: "Search failed. Check your connection and that the app server is running.",
         competitors: [],
       });
     } finally {
@@ -614,7 +614,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
   return (
     <div className="space-y-10">
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <Metric label="Seeded SKUs" value={products.length.toString()} />
+        <Metric label="Products listed" value={products.length.toString()} />
         <Metric
           label="Pursue/sample"
           value={products
@@ -635,27 +635,27 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-forest">
-              India versus China inside New Zealand retail
+              India vs China on NZ shelves
             </p>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight text-stone-950 md:text-3xl">
-              China already clears commodity economics; prize Indian proof and ritual demand instead.
+              China wins on cheap bulk; Indian wins tend to need proof of origin, ritual use, or craft story.
             </h2>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-stone-600">
-              The seeded list below labels each SKU with China structural pressure, India wedge strength,
-              and whether it can realistically win even when Shenzhen-priced alternatives exist. Use filters
-              to surface resilient ideas and pair them with NZ Serp checks.
+              Each row shows China shelf pressure, how strong India’s angle is, and whether a plausible win
+              exists next to cheap imports. Filter to tighten the list, then run NZ web searches from the competitor
+              box.
             </p>
           </div>
-          <div className="grid min-w-[220px] shrink-0 grid-cols-2 gap-3 text-center">
+          <div className="grid w-full grid-cols-2 gap-3 text-center sm:min-w-[220px] sm:w-auto sm:shrink-0">
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-900">Strong wedges</p>
               <p className="mt-2 text-2xl font-semibold text-forest">{strongIndiaVersusChina}</p>
-              <p className="mt-1 text-[11px] leading-5 text-emerald-900/80">India story can hold vs China commodity shelf</p>
+              <p className="mt-1 text-[11px] leading-5 text-emerald-900/80">Story can survive next to commodity China price</p>
             </div>
             <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose-900">Caution cohort</p>
               <p className="mt-2 text-2xl font-semibold text-rose-950">{highChinaPressureWeakWedge}</p>
-              <p className="mt-1 text-[11px] leading-5 text-rose-950/85">China pressure · high and India wedge thin</p>
+              <p className="mt-1 text-[11px] leading-5 text-rose-950/85">Heavy China discount; weak India differentiation</p>
             </div>
           </div>
         </div>
@@ -710,20 +710,19 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
           <div>
             <p className="text-sm uppercase tracking-[0.3em] text-amber-200">FTA status</p>
             <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight md:text-5xl">
-              Signed, but model the preference as future-state until entry into force.
+              Deal signed: treat lower duty as future-only until it is in force.
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-6 text-stone-200">
-              The calculator keeps current applied duty separate from the future 0% FTA assumption.
-              HS classification, rules of origin, and MPI checks still decide whether a product is
-              actually import-ready.
+              The calculator splits today’s applied duty from a future zero-duty scenario. Correct HS codes,
+              rules of origin, and MPI rules still decide if your shipment is allowed as modeled.
             </p>
           </div>
           <div className="rounded-2xl border border-white/15 bg-white/5 p-5">
-            <p className="text-sm font-medium text-amber-100">Best current wedge</p>
-            <p className="mt-3 text-2xl font-semibold">Natural home, garden, gifting</p>
+            <p className="text-sm font-medium text-amber-100">Strong starter categories</p>
+            <p className="mt-3 text-2xl font-semibold">Home, garden, gifts</p>
             <p className="mt-3 text-sm leading-6 text-stone-200">
-              Coir, jute, steel homeware, khadi bags, recycled textile gifting, and selected dry
-              pantry kits give the strongest balance of story, margin, and low startup complexity.
+              Coir and jute, steel homeware, khadi bags, recycled textile gifts, and some dry-food kits tend to
+              pair margin and story without the heaviest onboarding.
             </p>
           </div>
         </div>
@@ -737,7 +736,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
                 Deep compliance map
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight">
-                Regulator gates before sample orders
+                Regulator checkpoints before sampling
               </h2>
             </div>
             <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-950">
@@ -764,7 +763,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
             Market and moat research
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight">
-            Price bands, sourcing clusters, proof fields
+            Pricing bands, sourcing regions, proof you will need
           </h2>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <Fact label="NZ price bands" value={`${marketBenchmarks.length} categories`} />
@@ -773,9 +772,8 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
             <Fact label="Claim proof fields" value={`${sustainabilityProofFields.length} fields`} />
           </div>
           <div className="mt-5 rounded-2xl bg-emerald-50 p-4 text-sm leading-6 text-emerald-950">
-            Pricing now follows good-better-best ladders where possible: entry samples, core
-            giftable bundles, and premium/corporate packs. Sustainability claims are treated as
-            evidence fields, not slogans.
+            Prices are framed as budget, mainstream, and premium where data allows. Sustainability lines need
+            evidence, not slogans alone.
           </div>
         </div>
       </section>
@@ -787,8 +785,8 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight">Tariffs, trade stats, DGFT</h2>
           <p className="mt-4 text-sm leading-6 text-stone-600">
-            Use these for re-verification passes before POs. The in-app numbers stay assumptions
-            until you sync your SKU to a ruling, quote, or live listing.
+            Re-open these before purchase orders. In-app figures stay illustrative until matched to rulings,
+            quotes, or live listings.
           </p>
           <ul className="mt-5 grid gap-3 text-sm">
             <li>
@@ -842,9 +840,8 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
           </h2>
           <p className="mt-4 text-sm leading-6 text-stone-700">{analysisMethodologyBlurb}</p>
           <div className="mt-5 rounded-2xl bg-stone-50 p-4 text-sm leading-6 text-stone-600">
-            <strong className="text-stone-900">Robustness habit:</strong> pair every shortlisted SKU
-            with a landed-cost shock table (duty, freight, FX), a broker HS opinion, and one NZ
-            competitor snapshot. The workflow section in the repo describes refresh cadence.
+            <strong className="text-stone-900">Sturdy habit:</strong> for each shortlist SKU, skim duty, freight,
+            and FX stress, confirm HS with your broker once, and save one NZ competitor snapshot per idea.
           </div>
         </div>
       </section>
@@ -857,7 +854,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
                 Live data status
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight">
-                Real feeds, not fabricated competitor data
+                Live data where configured; never fake competitor rows
               </h2>
             </div>
             <span className="rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold text-stone-700">
@@ -865,9 +862,8 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
             </span>
           </div>
           <div className="mt-4 rounded-2xl bg-amber-50 p-4 text-sm leading-6 text-amber-950">
-            Seeded HS codes, prices, and scores are manual assumptions until backed by a tariff
-            sync, supplier quote, freight quote, or competitor snapshot. Report generation does not
-            refresh live data by itself.
+            HS codes, prices, and scores are assumptions until tariff sync, supplier and freight quotes, or saved
+            searches back them up. Nothing here auto-refreshes official data.
           </div>
           <div className="mt-5 grid gap-3">
             {apiIntegrations.slice(0, 5).map((api) => (
@@ -912,16 +908,16 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
                 className="h-11 w-full rounded-full border border-ink/12 bg-canvas px-4 text-sm outline-none transition focus:border-forest focus:ring-4 focus:ring-forest/20"
               />
             </label>
-            <Filter label="Serper shape" value={competitorTemplate} onChange={(v) => setCompetitorTemplate(v as typeof competitorTemplate)}>
-              <option value="nz_competitors">Append · NZ competitor SERP</option>
-              <option value="nz_buy">Append · buy NZ</option>
-              <option value="bare">Exact query · no preset suffix</option>
+            <Filter label="Query style" value={competitorTemplate} onChange={(v) => setCompetitorTemplate(v as typeof competitorTemplate)}>
+              <option value="nz_competitors">Add NZ retailer-style terms</option>
+              <option value="nz_buy">Add “buy in NZ” style terms</option>
+              <option value="bare">Exact text only</option>
             </Filter>
             <button
               type="button"
               onClick={searchCompetitors}
               disabled={competitorLoading || !competitorQuery.trim()}
-              className="h-11 rounded-full bg-forest px-5 text-sm font-medium text-white transition hover:bg-forest-hover disabled:cursor-not-allowed disabled:bg-stone-300 lg:justify-self-end"
+              className="h-11 rounded-full bg-forest px-5 text-sm font-medium text-stone-50 transition hover:bg-forest-hover disabled:cursor-not-allowed disabled:bg-stone-300 lg:justify-self-end"
             >
               {competitorLoading ? "Searching..." : "Search live"}
             </button>
@@ -937,18 +933,17 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
             }}
             className="mt-3 rounded-full border border-stone-200 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-stone-600 transition hover:border-forest hover:text-forest"
           >
-            Prefill calculator SKU into query
+            Fill search from calculator product
           </button>
           {competitorResponse?.status === "live" && competitorResponse.serperQuery ? (
             <p className="mt-2 text-xs leading-5 text-stone-500">
-              Actual Google query sent Serper:&nbsp;
+              Query sent to search API:&nbsp;
               <span className="font-medium text-stone-700">{competitorResponse.serperQuery}</span>
             </p>
           ) : null}
           <div className="mt-4 rounded-2xl bg-stone-50 p-4 text-sm leading-6 text-stone-700">
-            First integration target: Serper.dev via server-only <code>SERPER_API_KEY</code>. If no key
-            is configured, this panel returns a not-connected state instead of dummy competitors. Never
-            commit API keys inside the repo; use <code>.env.local</code>.
+            Connect Serper.dev with server-only <code>SERPER_API_KEY</code> in <code>.env.local</code>. Without it,
+            you see placeholders, not fabricated results. Never commit secrets to the repo.
           </div>
           <div className="mt-5 space-y-3">
             {competitorResponse ? (
@@ -1066,9 +1061,9 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
               )})`}
             />
           </div>
-          <p className="mt-4 text-xs leading-5 text-stone-500">
-            Live rate from Frankfurter (ECB-derived). Stress band uses INR strengthening/weakening
-            by {fxBaseline.stressBandPct}% from the live spot. {fx?.message ?? fxBaseline.recentTrend}
+            <p className="mt-4 text-xs leading-5 text-stone-500">
+            Rate via Frankfurter (ECB). Stress ±{fxBaseline.stressBandPct}% from spot illustrates swing.{" "}
+            {fx?.message ?? fxBaseline.recentTrend}
           </p>
         </div>
 
@@ -1308,10 +1303,10 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
             value={chinaLens}
             onChange={(value) => setChinaLens(value as typeof chinaLens)}
           >
-            <option value="all">All SKUs · China lens</option>
-            <option value="resilient_strong_win">India can win · strong wedge</option>
-            <option value="resilient_any_win">India can win · any wedge</option>
-            <option value="china_high_weak_wedge">Caution · high China pressure</option>
+            <option value="all">All products (China view)</option>
+            <option value="resilient_strong_win">India can compete · strong angle</option>
+            <option value="resilient_any_win">India can compete · any angle</option>
+            <option value="china_high_weak_wedge">Caution · steep China discount</option>
           </Filter>
         </div>
       </section>
@@ -1360,7 +1355,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
                               : "bg-rose-50 text-rose-950 ring-rose-300"
                           }`}
                         >
-                          NZ shelf viability vs China mimic ·{" "}
+                          NZ shelf vs China alternates ·{" "}
                           {product.chinaPerspective.canWinDespiteChinaShelf ? "Plausible" : "At risk"}
                         </span>
                       </>
@@ -1409,14 +1404,14 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
                 <button
                   type="button"
                   onClick={() => toggleComparison(product.id)}
-                  className="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition hover:border-forest hover:text-forest focus:outline-none focus:ring-4 focus:ring-forest/25"
+                  className="inline-flex min-h-11 items-center rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition hover:border-forest hover:text-forest focus:outline-none focus:ring-4 focus:ring-forest/25"
                 >
                   {comparisonIds.includes(product.id) ? "Remove from compare" : "Add to compare"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setCalculatorProductId(product.id)}
-                  className="rounded-full bg-forest px-4 py-2 text-sm font-medium text-white transition hover:bg-forest-hover focus:outline-none focus:ring-4 focus:ring-forest/25"
+                  className="inline-flex min-h-11 items-center rounded-full bg-forest px-4 py-2 text-sm font-medium text-stone-50 transition hover:bg-forest-hover focus:outline-none focus:ring-4 focus:ring-forest/25"
                 >
                   Use in calculator
                 </button>
@@ -1441,7 +1436,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
                     </option>
                   ))}
                 </Filter>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid gap-3 sm:grid-cols-2">
                   <NumberField label="Qty" value={quantity} onChange={setQuantity} min={1} integer />
                   <Filter label="Mode" value={mode} onChange={(value) => setMode(value as TransportMode)}>
                     <option value="air">Air</option>
@@ -1461,15 +1456,15 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
                     onChange={(event) => setUseFtaRate(event.target.checked)}
                     className="mt-1 h-4 w-4 rounded border-stone-300 text-forest focus:ring-forest-hover"
                   />
-                  Use future FTA duty assumption. Keep off for current import decisions until the
-                  agreement enters into force.
+                  Model future zero-duty assumption. Leave off when planning shipments under today&apos;s tariff
+                  book until the treaty is active.
                 </label>
                 <div className="rounded-2xl bg-forest p-4 text-stone-50">
                   <p className="text-sm text-white/75">Estimated landed unit</p>
                   <p className="mt-1 text-4xl font-semibold">
                     {formatCurrency(costScenario.landedUnitNzd)}
                   </p>
-                  <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                  <div className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
                     <FactDark label="Duty" value={formatCurrency(costScenario.dutyNzd)} />
                     <FactDark label="Import GST cash" value={formatCurrency(costScenario.gstNzd)} />
                     <FactDark label="Levies excl GST" value={formatCurrency(costScenario.levyNzd)} />
@@ -1487,7 +1482,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
                   <div className="mt-4 rounded-2xl border border-stone-200 bg-stone-50 p-4">
                     <p className="text-sm font-semibold text-stone-950">Landed unit stress bands</p>
                     <p className="mt-1 text-xs leading-5 text-stone-500">
-                      Same inputs as above; shocks are deterministic (not a Monte Carlo range).
+                      Same inputs; each row is one fixed tweak, not a random simulation.
                     </p>
                     <div className="mt-3 overflow-x-auto">
                       <table className="w-full min-w-[280px] text-left text-xs text-stone-700">
@@ -1528,8 +1523,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
             <section className="rounded-2xl border border-ink/10 bg-surface p-5 shadow-sm">
               <h2 className="text-xl font-semibold tracking-tight">Evidence & gaps (this product)</h2>
               <p className="mt-3 text-xs leading-5 text-stone-500">
-                Category overlay from the analysis layer — use it as a diligence checklist, not a
-                regulator sign-off.
+                Extra checklist views only; not Customs or MPI sign-off.
               </p>
               <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium">
                 <span className="rounded-full bg-stone-100 px-3 py-1 text-stone-800">
@@ -1592,7 +1586,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
                 </div>
               </div>
               <div className="mt-4 rounded-2xl bg-amber-50 p-3 text-sm leading-6 text-amber-950">
-                <p className="font-semibold">Serp hints → competitor box</p>
+                    <p className="font-semibold">Suggested searches for the competitor box</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {selectedProduct.analysis.serpQueryTemplates.slice(0, 3).map((q) => (
                     <button
@@ -1615,7 +1609,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
             <h2 className="text-xl font-semibold tracking-tight">Business viability calculator</h2>
             {selectedProduct && unitEconomics && launchBudget && moqBreakEven ? (
               <div className="mt-4 space-y-4">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid gap-3 sm:grid-cols-2">
                   <NumberField
                     label="Channel fee %"
                     value={marketplaceFeePct}
@@ -1638,7 +1632,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
                   <p className="mt-1 text-4xl font-semibold">
                     {formatCurrency(unitEconomics.contributionMarginNzd)}
                   </p>
-                  <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                  <div className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
                     <FactDark label="CM %" value={formatPercent(unitEconomics.contributionMarginRate)} />
                     <FactDark label="Max CAC" value={formatCurrency(unitEconomics.maxCacNzd)} />
                     <FactDark
@@ -1655,7 +1649,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
                     />
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid gap-3 sm:grid-cols-2">
                   <NumberField label="Samples NZD" value={sampleCost} onChange={setSampleCost} />
                   <NumberField label="Testing NZD" value={testingCost} onChange={setTestingCost} />
                   <NumberField label="Setup NZD" value={setupCost} onChange={setSetupCost} />
@@ -1686,7 +1680,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
 
           <section className="rounded-2xl border border-ink/10 bg-surface p-5 shadow-sm">
             <h2 className="text-xl font-semibold tracking-tight">Cash, reorder, payback</h2>
-            <div className="mt-4 grid grid-cols-2 gap-3">
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <NumberField label="Lead time days" value={leadTimeDays} onChange={setLeadTimeDays} integer />
               <NumberField label="Days on hand" value={daysOnHand} onChange={setDaysOnHand} integer />
               <NumberField label="Days receivable" value={daysReceivable} onChange={setDaysReceivable} integer />
@@ -1695,7 +1689,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
               <NumberField label="Monthly ops NZD" value={monthlyOps} onChange={setMonthlyOps} />
             </div>
             <div className="mt-4 rounded-2xl bg-ink p-4 text-stone-50">
-              <div className="grid grid-cols-2 gap-3 text-sm">
+              <div className="grid gap-3 text-sm sm:grid-cols-2">
                 <FactDark label="Cash conversion days" value={`${cashConversion.cashConversionDays}`} />
                 <FactDark
                   label="Cash starved?"
@@ -1716,7 +1710,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
               </div>
               <p className="mt-3 text-xs leading-5 text-white/80">{cashConversion.message}</p>
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-3">
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <NumberField
                 label="Avg daily units"
                 value={reorderDailyUnits}
@@ -1760,7 +1754,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
 
           <section className="rounded-2xl border border-ink/10 bg-surface p-5 shadow-sm">
             <h2 className="text-xl font-semibold tracking-tight">Volumetric freight allocation</h2>
-            <div className="mt-4 grid grid-cols-2 gap-3">
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <Filter
                 label="Mode"
                 value={freightMode}
@@ -1794,7 +1788,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
                 onChange={setUnitVolumeM3}
               />
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+            <div className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
               <Fact
                 label="Chargeable kg/unit"
                 value={freightAllocation.chargeableWeightPerUnitKg.toFixed(3)}
@@ -1812,7 +1806,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
 
           <section className="rounded-2xl border border-ink/10 bg-surface p-5 shadow-sm">
             <h2 className="text-xl font-semibold tracking-tight">NZ GST registration check</h2>
-            <div className="mt-4 grid grid-cols-2 gap-3">
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <NumberField
                 label="Trailing 12-month sales NZD"
                 value={trailingSales}
@@ -1858,7 +1852,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
                 type="button"
                 onClick={saveCurrentScenario}
                 disabled={!selectedProduct || !payback}
-                className="rounded-full bg-forest px-4 py-2 text-sm font-medium text-white transition hover:bg-forest-hover disabled:cursor-not-allowed disabled:bg-stone-300"
+                className="inline-flex min-h-11 items-center rounded-full bg-forest px-4 py-2 text-sm font-medium text-stone-50 transition hover:bg-forest-hover disabled:cursor-not-allowed disabled:bg-stone-300"
               >
                 Save current scenario
               </button>
@@ -1866,7 +1860,7 @@ export function ProductDashboard({ products, sources }: ProductDashboardProps) {
                 <button
                   type="button"
                   onClick={clearSavedScenarios}
-                  className="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition hover:border-forest hover:text-forest"
+                  className="inline-flex min-h-11 items-center rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition hover:border-forest hover:text-forest"
                 >
                   Clear all
                 </button>

@@ -166,13 +166,13 @@ Baseline spot 55.60 INR/NZD as of 2026-04-29. 12-month range 51.66-55.76. Free l
 |---|---|---|---|---|
 | spices | Spices Board India | https://www.indianspices.com/marketing/exporter-directory.html | free | Live searchable list; HTTP-only so flag for new-tab handling. Authoritative for CRES-registered exporters. |
 | tea | Tea Board India | https://www.teaboard.gov.in/ | request | Tea exporter list is published in board bulletins; contact directory available on request. |
-| coir | Coir Board of India | http://coirboard.gov.in/?page_id=176 | pdf | Official exporter list is a downloadable PDF; mirror to your storage and re-check quarterly. |
+| coir | Coir Board of India | http://coirboard.gov.in/?page_id=133 | pdf | Official exporter list is a downloadable PDF; mirror to your storage and re-check quarterly. |
 | jute | Jute Products Development and Export Promotion Council | https://jpdepc.org/MemberSearch.aspx | free | Searchable RCMC member directory; the most reliable starting point for jute homeware sourcing. |
 | handicrafts | Export Promotion Council for Handicrafts (EPCH) | https://www.epch.in/index.php?option=com_membersdir | free browse gated contacts | Browse is open; some contact details require IHGF buyer registration. |
 | handlooms | Handloom Export Promotion Council | https://www.hepcindia.com/our-members.php | request | Membership directory exists but lacks open product search; use cross-cutting marketplaces alongside. |
 | textiles-garments | Apparel Export Promotion Council | https://aepcindia.com/exporters-directory | free | Free directory; backend is occasionally flaky on high-load days. |
 | ayurveda-herbs | Pharmaceuticals Export Promotion Council (Pharmexcil) | https://pharmexcil.com/v1/exporters-directory | free browse gated contacts | Use for AYUSH/Ayurveda sourcing; therapeutic claims still gate by NZ Medsafe. |
-| ayurveda-herbs | AYUSH Export Promotion Council (AYUSHEXCIL) | https://www.ayushexcil.org/v1/exporters-directory | free | Specialised AYUSH exporters; cross-check therapeutic claims. |
+| ayurveda-herbs | AYUSH Export Promotion Council (AYUSHEXCIL) | https://ayushexcil.in/ | request | Official council portal; exporter discovery now appears to route through member services, so cross-check therapeutic claims and request current member details. |
 | leather | Council for Leather Exports | https://leatherindia.org/leather-industry/exporter-directory/ | pdf | Full directory delivered as PDF; mirror to local storage. |
 | brass-metalware | EEPC India (Engineering Export Promotion) | https://www.eepcindia.org/Member-Directory | free browse gated contacts | Use for stainless and brass kitchenware; contact details need EEPC buyer login. |
 | paper | CAPEXIL Paper and Paper Products Panel | https://capexil.org/paper-and-paper-products/ | pdf | Members published in panel PDFs; pair with cross-cutting marketplaces for quick scoping. |

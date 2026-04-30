@@ -53,7 +53,7 @@ export function PurposeSection({
           </div>
           <div className="rounded-xl bg-emerald-50/60 p-4 ring-1 ring-emerald-800/10">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-900">
-              What you gain
+              Why it helps
             </p>
             <div className="mt-3 text-sm leading-7 text-ink">{value}</div>
           </div>

@@ -11,24 +11,24 @@ const navLinks = [
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen min-w-0 flex-col overflow-x-clip">
       <header className="sticky top-0 z-40 border-b border-ink/10 bg-canvas/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-start gap-3 px-4 py-3 lg:px-8 xl:flex-row xl:items-center xl:justify-between">
           <Link
             href="/"
-            className="text-sm font-semibold tracking-tight text-forest transition hover:text-forest-hover"
+            className="max-w-48 text-sm font-semibold leading-tight tracking-tight text-forest transition hover:text-forest-hover xl:max-w-none"
           >
-            India–NZ Import Opportunity Tool
+            India–NZ import screening
           </Link>
           <nav
-            className="-mx-1 flex flex-wrap gap-x-1 gap-y-2 text-xs font-medium sm:text-sm"
+            className="flex w-full flex-wrap gap-1 text-xs font-medium sm:text-sm xl:w-auto xl:justify-end"
             aria-label="Main"
           >
             {navLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-2.5 py-1 text-ink-muted transition hover:bg-stone-200/80 hover:text-ink"
+                className="inline-flex min-h-11 items-center rounded-full px-3 py-2 text-ink-muted transition hover:bg-stone-200/80 hover:text-ink"
               >
                 {item.label}
               </Link>
@@ -40,8 +40,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <footer className="border-t border-ink/10 bg-parchment">
         <div className="mx-auto max-w-7xl px-4 py-8 text-sm leading-relaxed text-ink-muted sm:px-6 lg:px-8">
           <p>
-            This workspace supports screening decisions only. It is not legal, tax, customs, MPI, or
-            investment advice.{` `}
+            For screening only. Not legal, tax, customs, MPI, or investment advice.{` `}
             <Link href="/sources" className="font-medium text-forest underline-offset-4 hover:underline">
               Sources and disclaimers
             </Link>
